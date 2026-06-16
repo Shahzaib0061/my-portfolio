@@ -1,0 +1,368 @@
+<!-- index.html - Updated Hero Section -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Smart - Your Ultimate Trip Planner</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top custom-navbar">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-plane-departure me-2"></i>
+                <span class="brand-text">Travel Smart</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="destinations.html">Destinations</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="packages.html">Packages</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="feedback.html">Feedback</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="sitemap.html">Sitemap</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title fade-in">Discover the World with Travel Smart</h1>
+                <p class="hero-subtitle fade-in">Plan your perfect trip with our expert recommendations and exclusive deals.</p>
+                <a href="destinations.html" class="btn btn-primary btn-lg mt-3 fade-in">Explore Destinations</a>
+                
+                <div class="search-form fade-in">
+                    <form id="searchForm">
+                        <div class="row g-3">
+                            <div class="col-md-6 col-lg-3">
+                                <label for="destination" class="form-label">Destination</label>
+                                <input type="text" class="form-control" id="destination" placeholder="Where to?">
+                            </div>
+                            <div class="col-md-6 col-lg-3">
+                                <label for="check-in" class="form-label">Check In</label>
+                                <input type="date" class="form-control datepicker" id="check-in">
+                            </div>
+                            <div class="col-md-6 col-lg-3">
+                                <label for="check-out" class="form-label">Check Out</label>
+                                <input type="date" class="form-control datepicker" id="check-out">
+                            </div>
+                            <div class="col-md-6 col-lg-3">
+                                <label for="travelers" class="form-label">Travelers</label>
+                                <select class="form-select" id="travelers">
+                                    <option value="1">1 Person</option>
+                                    <option value="2" selected>2 People</option>
+                                    <option value="3">3 People</option>
+                                    <option value="4">4 People</option>
+                                    <option value="5+">5+ People</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-primary search-btn">
+                                    <i class="fas fa-search me-2"></i>Search
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rest of the file remains the same -->
+    <!-- ... -->
+</body>
+</html>
+
+    <!-- Featured Destinations Section -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title fade-in">Featured Destinations</h2>
+            <div class="row">
+                <div class="col-md-6 col-lg-4 mb-4 fade-in">
+                    <div class="destination-card">
+                        <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1473&q=80" alt="Paris" class="destination-img">
+                        <div class="destination-content">
+                            <h3 class="destination-title">Paris, France</h3>
+                            <div class="destination-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span class="ms-1">(4.5)</span>
+                            </div>
+                            <p>Experience the magic of the City of Light with its iconic landmarks, world-class cuisine, and romantic atmosphere.</p>
+                            <div class="destination-price">From $899</div>
+                            <a href="destinations.html#paris" class="btn btn-primary">Explore</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4 fade-in">
+                    <div class="destination-card">
+                        <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1738&q=80" alt="Bali" class="destination-img">
+                        <div class="destination-content">
+                            <h3 class="destination-title">Bali, Indonesia</h3>
+                            <div class="destination-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span class="ms-1">(4.9)</span>
+                            </div>
+                            <p>Discover paradise on earth with Bali's stunning beaches, lush rice terraces, and vibrant cultural experiences.</p>
+                            <div class="destination-price">From $1,099</div>
+                            <a href="destinations.html#bali" class="btn btn-primary">Explore</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4 fade-in">
+                    <div class="destination-card">
+                        <img src="https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80" alt="Santorini" class="destination-img">
+                        <div class="destination-content">
+                            <h3 class="destination-title">Santorini, Greece</h3>
+                            <div class="destination-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span class="ms-1">(4.7)</span>
+                            </div>
+                            <p>Immerse yourself in the breathtaking beauty of Santorini's white-washed buildings, blue domes, and stunning sunsets.</p>
+                            <div class="destination-price">From $1,299</div>
+                            <a href="destinations.html#santorini" class="btn btn-primary">Explore</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <a href="destinations.html" class="btn btn-outline-primary btn-lg">View All Destinations</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Packages Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title fade-in">Popular Packages</h2>
+            <div class="row">
+                <div class="col-md-6 col-lg-4 mb-4 fade-in">
+                    <div class="package-card">
+                        <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80" alt="European Adventure" class="package-img">
+                        <div class="package-content">
+                            <h3 class="package-title">European Adventure</h3>
+                            <div class="package-features">
+                                <p><i class="fas fa-map-marker-alt me-2"></i>Paris, Rome, Barcelona</p>
+                                <p><i class="fas fa-calendar-alt me-2"></i>10 Days / 9 Nights</p>
+                                <p><i class="fas fa-utensils me-2"></i>Breakfast Included</p>
+                            </div>
+                            <div class="package-price">$2,499 per person</div>
+                            <a href="packages.html#european-adventure" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4 fade-in">
+                    <div class="package-card">
+                        <img src="https://images.unsplash.com/photo-1571401835393-8c5f35328320?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1548&q=80" alt="Asian Expedition" class="package-img">
+                        <div class="package-content">
+                            <h3 class="package-title">Asian Expedition</h3>
+                            <div class="package-features">
+                                <p><i class="fas fa-map-marker-alt me-2"></i>Tokyo, Seoul, Bangkok</p>
+                                <p><i class="fas fa-calendar-alt me-2"></i>14 Days / 13 Nights</p>
+                                <p><i class="fas fa-utensils me-2"></i>All Meals Included</p>
+                            </div>
+                            <div class="package-price">$3,299 per person</div>
+                            <a href="packages.html#asian-expedition" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4 fade-in">
+                    <div class="package-card">
+                        <img src="https://images.unsplash.com/photo-1505228395891-9a51e7e86bf6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1633&q=80" alt="Tropical Paradise" class="package-img">
+                        <div class="package-content">
+                            <h3 class="package-title">Tropical Paradise</h3>
+                            <div class="package-features">
+                                <p><i class="fas fa-map-marker-alt me-2"></i>Bali, Maldives, Fiji</p>
+                                <p><i class="fas fa-calendar-alt me-2"></i>12 Days / 11 Nights</p>
+                                <p><i class="fas fa-utensils me-2"></i>All-Inclusive</p>
+                            </div>
+                            <div class="package-price">$4,199 per person</div>
+                            <a href="packages.html#tropical-paradise" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <a href="packages.html" class="btn btn-outline-primary btn-lg">View All Packages</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title fade-in">Why Choose Travel Smart</h2>
+            <div class="row">
+                <div class="col-md-6 col-lg-3 mb-4 fade-in">
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <h4>Worldwide Destinations</h4>
+                        <p>Explore hundreds of destinations across all continents with our extensive travel network.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4 fade-in">
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <h4>Best Price Guarantee</h4>
+                        <p>We promise the best rates and will match any lower price you find elsewhere.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4 fade-in">
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h4>24/7 Support</h4>
+                        <p>Our dedicated support team is available around the clock to assist with any questions or issues.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4 fade-in">
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h4>Secure Booking</h4>
+                        <p>Book with confidence knowing your personal and payment information is protected.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="py-5 bg-primary text-white">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <h2 class="mb-3">Subscribe to Our Newsletter</h2>
+                    <p class="mb-0">Stay updated with our latest travel deals, destination guides, and exclusive offers.</p>
+                </div>
+                <div class="col-lg-6">
+                    <form>
+                        <div class="input-group">
+                            <input type="email" class="form-control" placeholder="Enter your email" aria-label="Email for newsletter">
+                            <button class="btn btn-light" type="submit">Subscribe</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h5 class="text-uppercase mb-4">Travel Smart</h5>
+                    <p>Your ultimate travel companion for planning unforgettable journeys around the world. We make travel planning smart, easy, and enjoyable.</p>
+                    <div class="social-icons">
+                        <a href="#" class="me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="me-3"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4 mb-lg-0">
+                    <h6 class="text-uppercase mb-4">Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="footer-link">Home</a></li>
+                        <li><a href="destinations.html" class="footer-link">Destinations</a></li>
+                        <li><a href="packages.html" class="footer-link">Packages</a></li>
+                        <li><a href="about.html" class="footer-link">About Us</a></li>
+                        <li><a href="contact.html" class="footer-link">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                    <h6 class="text-uppercase mb-4">Popular Destinations</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="destinations.html#paris" class="footer-link">Paris, France</a></li>
+                        <li><a href="destinations.html#bali" class="footer-link">Bali, Indonesia</a></li>
+                        <li><a href="destinations.html#santorini" class="footer-link">Santorini, Greece</a></li>
+                        <li><a href="destinations.html#kyoto" class="footer-link">Kyoto, Japan</a></li>
+                        <li><a href="destinations.html#newyork" class="footer-link">New York, USA</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h6 class="text-uppercase mb-4">Newsletter</h6>
+                    <p class="mb-3">Subscribe to our newsletter for travel tips and exclusive offers.</p>
+                    <form>
+                        <div class="input-group mb-3">
+                            <input type="email" class="form-control" placeholder="Your Email" aria-label="Your Email">
+                            <button class="btn btn-primary" type="button">Subscribe</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <hr class="my-4 bg-light">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0">&copy; 2025 Travel Smart. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <ul class="list-inline mb-0">
+                        <li class="list-inline-item"><a href="#" class="text-white">Privacy Policy</a></li>
+                        <li class="list-inline-item">•</li>
+                        <li class="list-inline-item"><a href="#" class="text-white">Terms of Use</a></li>
+                        <li class="list-inline-item">•</li>
+                        <li class="list-inline-item"><a href="#" class="text-white">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/script.js"></script>
+</body>
+</html>

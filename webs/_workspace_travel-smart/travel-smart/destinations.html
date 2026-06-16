@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destinations - Travel Smart</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top custom-navbar">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-plane-departure me-2"></i>
+                <span class="brand-text">Travel Smart</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="destinations.html">Destinations</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="packages.html">Packages</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="feedback.html">Feedback</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="sitemap.html">Sitemap</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <h1 class="page-title text-center">Explore Destinations</h1>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="container">
+        <nav aria-label="breadcrumb" class="custom-breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Destinations</li>
+            </ol>
+        </nav>
+    </div>
+
+    <!-- Destination Filter Section -->
+    <section class="py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 mb-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Filter Destinations</h5>
+                            <form>
+                                <div class="mb-3">
+                                    <label for="region" class="form-label">Region</label>
+                                    <select class="form-select" id="region">
+                                        <option value="all" selected>All Regions</option>
+                                        <option value="europe">Europe</option>
+                                        <option value="asia">Asia</option>
+                                        <option value="north-america">North America</option>
+                                        <option value="south-america">South America</option>
+                                        <option value="africa">Africa</option>
+                                        <option value="oceania">Oceania</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="budget" class="form-label">Budget Range</label>
+                                    <select class="form-select" id="budget">
+                                        <option value="all" selected>All Budgets</option>
+                                        <option value="budget">Budget (Under $1000)</option>
+                                        <option value="mid-range">Mid-Range ($1000-$2000)</option>
+                                        <option value="luxury">Luxury ($2000+)</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="activity" class="form-label">Activity Type</label>
+                                    <select class="form-select" id="activity">
+                                        <option value="all" selected>All Activities</option>
+                                        <option value="beach">Beach & Relaxation</option>
+                                        <option value="adventure">Adventure & Outdoors</option>
+                                        <option value="culture">Culture & History</option>
+                                        <option value="food">Food & Cuisine</option>
+                                        <option value="wildlife">Wildlife & Nature</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="season" class="form-label">Best Season</label>
+                                    <select class="form-select" id="season">
+                                        <option value="all" selected>All Seasons</option>
+                                        <option value="spring">Spring</option>
+                                        <option value="summer">Summer</option>
+                                        <option value="fall">Fall</option>
+                                        <option value="winter">Winter</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">Apply Filters</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-9">
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h2>Popular Destinations</h2>
+                            <div class="dropdown">
+                                <button class="btn btn-outline-secondary dropdown-toggle" type="button" id="sortDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Sort By
+                                </button>
+                                <ul class="dropdown-menu" aria-labelledby="sortDropdown">
+                                    <li><a class="dropdown-item" href="#">Popularity</a></li>
+                                    <li><a class="dropdown-item" href="#">Price: Low to High</a></li>
+                                    <li><a class="dropdown-item" href="#">Price: High to Low</a></li>
+                                    <li><a class="dropdown-item" href="#">Rating</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Destinations Grid -->
+                    <div class="row">
+                        <!-- Paris -->
+                        <div class="col-md-6 mb-4 fade-in" id="paris">
+                            <div class="destination-card">
+                                <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1473&q=80" alt="Paris" class="destination-img">
+                                <div class="destination-content">
+                                    <h3 class="destination-title">Paris, France</h3>
+                                    <div class="destination-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                        <span class="ms-1">(4.5)</span>
+                                    </div>
+                                    <p>Experience the magic of the City of Light with its iconic landmarks, world-class cuisine, and romantic atmosphere.</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="destination-price">From $899</div>
+                                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#parisModal">View Details</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Bali -->
+                        <div class="col-md-6 mb-4 fade-in" id="bali">
+                            <div class="destination-card">
+                                <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1738&q=80" alt="Bali" class="destination-img">
+                                <div class="destination-content">
+                                    <h3 class="destination-title">Bali, Indonesia</h3>
+                                    <div class="destination-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <span class="ms-1">(4.9)</span>
+                                    </div>
+                                    <p>Discover paradise on earth with Bali's stunning beaches, lush rice terraces, and vibrant cultural experiences.</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="destination-price">From $1,099</div>
+                                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#baliModal">View Details</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Santorini -->
+                        <div class="col-md-6 mb-4 fade-in" id="santorini">
+                            <div class="destination-card">
+                                <img src="https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80" alt="Santorini" class="destination-img">
+                                <div class="destination-content">
+                                    <h3 class="destination-title">Santorini, Greece</h3>
+                                    <div class="destination-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                        <span class="ms-1">(4.7)</span>
+                                    </div>
+                                    <p>Immerse yourself in the breathtaking beauty of Santorini's white-washed buildings, blue domes, and stunning sunsets.</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="destination-price">From $1,299</div>
+                                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#santoriniModal">View Details</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Kyoto -->
+                        <div class="col-md-6 mb-4 fade-in" id="kyoto">
+                            <div class="destination-card">
+                                <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80" alt="Kyoto" class="destination-img">
+                                <div class="destination-content">
+                                    <h3 class="destination-title">Kyoto, Japan</h3>
+                                    <div class="destination-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <span class="ms-1">(4.8)</span>
+                                    </div>
+                                    <p>Step back in time in Kyoto, where ancient temples, traditional gardens, and geisha culture create an unforgettable experience.</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="destination-price">From $1,499</div>
+                                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#kyotoModal">View Details</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- New York -->
+                        <div class="col-md-6 mb-4 fade-in" id="newyork">
+                            <div class="destination-card">
+                                <img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80" alt="New York" class="destination-img">
+                                <div class="destination-content">
+                                    <h3 class="destination-title">New York, USA</h3>
+                                    <div class="destination-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                        <span class="ms-1">(4.6)</span>
+                                    </div>
+                                    <p>Explore the city that never sleeps with its iconic skyline, diverse neighborhoods, world-class museums, and vibrant culture.</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="destination-price">From $1,199</div>
+                                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#newyorkModal">View Details</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Cape Town -->
+                        <div class="col-md-6 mb-4 fade-in">
+                            <div class="destination-card">
+                                <img src="https://images.unsplash.com/photo-1576485375217-d6a95e34d043?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80" alt="Cape Town" class="destination-img">
+                                <div class="destination-content">
+                                    <h3 class="destination-title">Cape Town, South Africa</h3>
+                                    <div class="destination-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                        <span class="ms-1">(4.5)</span>
+                                    </div>
+                                    <p>Experience the stunning beauty of Table Mountain, pristine beaches, and vibrant culture in this South African gem.</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="destination-price">From $1,399</div>
+                                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#capetownModal">View Details</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Pagination -->
+                    <nav aria-label="Destinations pagination" class="mt-4">
+                        <ul class="pagination justify-content-center">
+                            <li class="page-item disabled">
+                                <a class="page-link" href="#" tabindex="-1" aria-disabled="true">Previous</a>
+                            </li>
+                            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                            <li class="page-item"><a class="page-link" href="#">2</a></li>
+                            <li class="page-item"><a class="page-link" href="#">3</a></li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">Next</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destination Modals -->
+    <!-- Paris Modal -->
+    <div class="modal fade" id="parisModal" tabindex="-1" aria-labelledby="parisModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="parisModalLabel">Paris, France</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="parisCarousel" class="carousel slide mb-4" data-bs-ride="carousel">
+                        <div class="carousel-indicators">
+                            <button type="button" data-bs-target="#parisCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                            <button type="button" data-bs-target="#parisCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                            <button type="button" data-bs-target="#parisCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                        </div>
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1473&q=80" class="d-block w-100" alt="Paris Eiffel Tower">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="https://images.unsplash.com/photo-1499856871958-5b9357976b82?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80" class="d-block w-100" alt="Paris Streets">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="https://images.unsplash.com/photo-1478391679764-b2d8b3cd1e94?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80" class="d-block w-100" alt="Paris Architecture">
+                            </div>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#parisCarousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#parisCarousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                    <h5>About Paris</h5>
+                    <p>Paris, the capital of France, is a major European city and a global center for art, fashion, gastronomy, and culture. Its 19th-century cityscape is crisscrossed by wide boulevards and the River Seine. Beyond such landmarks as the Eiffel Tower and the 12th-century, Gothic Notre-Dame cathedral, the city is known for its cafe culture and designer boutiques along the Rue du Faubourg Saint-Honoré.</p>
+                    
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <h5>Highlights</h5>
+                            <ul>
+                                <li>Eiffel Tower</li>
+                                <li>Louvre Museum</li>
+                                <li>Notre-Dame Cathedral</li>
+                                <li>Champs-Élysées</li>
+                                <li>Montmartre</li>
+                                <li>Seine River Cruises</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Best Time to Visit</h5>
+                            <p>The best time to visit Paris is from April to June and October to early November when the weather is mild and the crowds are smaller.</p>
+                            <h5>Local Cuisine</h5>
+                            <p>Don't miss trying croissants, escargot, coq au vin, and crème brûlée while visiting Paris.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card mt-4">
+                        <div class="card-body">
+                            <h5 class="card-title">Travel Packages</h5>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="card mb-3">
+                                        <div class="card-body">
+                                            <h6>Weekend Getaway</h6>
+                                            <p class="mb-1"><small>3 Days / 2 Nights</small></p>
+                                            <p class="text-primary fw-bold mb-0">$899</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="card mb-3">
+                                        <div class="card-body">
+                                            <h6>Paris Explorer</h6>
+                                            <p class="mb-1"><small>5 Days / 4 Nights</small></p>
+                                            <p class="text-primary fw-bold mb-0">$1,299</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="card mb-3">
+                                        <div class="card-body">
+                                            <h6>Luxury Paris</h6>
+                                            <p class="mb-1"><small>7 Days / 6 Nights</small></p>
+                                            <p class="text-primary fw-bold mb-0">$2,199</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <a href="packages.html" class="btn btn-primary">View Packages</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bali Modal -->
+    <div class="modal fade" id="baliModal" tabindex="-1" aria-labelledby="baliModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="baliModalLabel">Bali, Indonesia</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="baliCarousel" class="carousel slide mb-4" data-bs-ride="carousel">
+                        <div class="carousel-indicators">
+                            <button type="button" data-bs-target="#baliCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                            <button type="button" data-bs-target="#baliCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                            <button type="button" data-bs-target="#baliCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                        </div>
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1738&q=80" class="d-block w-100" alt="Bali Temple">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="https://images.unsplash.com/photo-1577717903315-1691ae25ab3f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80" class="d-block w-100" alt="Bali Rice Fields">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="https://images.unsplash.com/photo-1539367628448-4bc5c9d171c8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80" class="d-block w-100" alt="Bali Beach">
+                            </div>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#baliCarousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#baliCarousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                    <h5>About Bali</h5>
+                    <p>Bali is an Indonesian island known for its forested volcanic mountains, iconic rice paddies, beaches, and coral reefs. The island is home to religious sites such as cliffside Uluwatu Temple. To the south, the beachside city of Kuta has lively bars, while Seminyak, Sanur, and Nusa Dua are popular resort towns. The island is also known for its yoga and meditation retreats.</p>
+                    
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <h5>Highlights</h5>
+                            <ul>
+                                <li>Ubud Monkey Forest</li>
+                                <li>Tegallalang Rice Terraces</li>
+                                <li>Uluwatu Temple</li>
+                                <li>Kuta Beach</li>
+                                <li>Mount Batur</li>
+                                <li>Tanah Lot Temple</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Best Time to Visit</h5>
+                            <p>The best time to visit Bali is during the dry season from April to October when the weather is perfect for beach activities and outdoor adventures.</p>
+                            <h5>Local Cuisine</h5>
+                            <p>Try Balinese specialties like Babi Guling (suckling pig), Nasi Campur, and Lawar while visiting the island.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card mt-4">
+                        <div class="card-body">
+                            <h5 class="card-title">Travel Packages</h5>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="card mb-3">
+                                        <div class="card-body">
+                                            <h6>Bali Essentials</h6>
+                                            <p class="mb-1"><small>5 Days / 4 Nights</small></p>
+                                            <p class="text-primary fw-bold mb-0">$1,099</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="card mb-3">
+                                        <div class="card-body">
+                                            <h6>Bali Adventure</h6>
+                                            <p class="mb-1"><small>7 Days / 6 Nights</small></p>
+                                            <p class="text-primary fw-bold mb-0">$1,599</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="card mb-3">
+                                        <div class="card-body">
+                                            <h6>Luxury Bali Retreat</h6>
+                                            <p class="mb-1"><small>10 Days / 9 Nights</small></p>
+                                            <p class="text-primary fw-bold mb-0">$2,499</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <a href="packages.html" class="btn btn-primary">View Packages</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h5 class="text-uppercase mb-4">Travel Smart</h5>
+                    <p>Your ultimate travel companion for planning unforgettable journeys around the world. We make travel planning smart, easy, and enjoyable.</p>
+                    <div class="social-icons">
+                        <a href="#" class="me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="me-3"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4 mb-lg-0">
+                    <h6 class="text-uppercase mb-4">Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="footer-link">Home</a></li>
+                        <li><a href="destinations.html" class="footer-link">Destinations</a></li>
+                        <li><a href="packages.html" class="footer-link">Packages</a></li>
+                        <li><a href="about.html" class="footer-link">About Us</a></li>
+                        <li><a href="contact.html" class="footer-link">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                    <h6 class="text-uppercase mb-4">Popular Destinations</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#paris" class="footer-link">Paris, France</a></li>
+                        <li><a href="#bali" class="footer-link">Bali, Indonesia</a></li>
+                        <li><a href="#santorini" class="footer-link">Santorini, Greece</a></li>
+                        <li><a href="#kyoto" class="footer-link">Kyoto, Japan</a></li>
+                        <li><a href="#newyork" class="footer-link">New York, USA</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h6 class="text-uppercase mb-4">Newsletter</h6>
+                    <p class="mb-3">Subscribe to our newsletter for travel tips and exclusive offers.</p>
+                    <form>
+                        <div class="input-group mb-3">
+                            <input type="email" class="form-control" placeholder="Your Email" aria-label="Your Email">
+                            <button class="btn btn-primary" type="button">Subscribe</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <hr class="my-4 bg-light">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0">&copy; 2025 Travel Smart. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <ul class="list-inline mb-0">
+                        <li class="list-inline-item"><a href="#" class="text-white">Privacy Policy</a></li>
+                        <li class="list-inline-item">•</li>
+                        <li class="list-inline-item"><a href="#" class="text-white">Terms of Use</a></li>
+                        <li class="list-inline-item">•</li>
+                        <li class="list-inline-item"><a href="#" class="text-white">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/script.js"></script>
+</body>
+</html>

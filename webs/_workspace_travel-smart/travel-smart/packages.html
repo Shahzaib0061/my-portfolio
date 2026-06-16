@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Packages - Travel Smart</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top custom-navbar">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-plane-departure me-2"></i>
+                <span class="brand-text">Travel Smart</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="destinations.html">Destinations</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="packages.html">Packages</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="feedback.html">Feedback</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="sitemap.html">Sitemap</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <h1 class="page-title text-center">Travel Packages</h1>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="container">
+        <nav aria-label="breadcrumb" class="custom-breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Packages</li>
+            </ol>
+        </nav>
+    </div>
+
+    <!-- Package Filter Section -->
+    <section class="py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 mb-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Filter Packages</h5>
+                            <form>
+                                <div class="mb-3">
+                                    <label for="package-region" class="form-label">Region</label>
+                                    <select class="form-select" id="package-region">
+                                        <option value="all" selected>All Regions</option>
+                                        <option value="europe">Europe</option>
+                                        <option value="asia">Asia</option>
+                                        <option value="north-america">North America</option>
+                                        <option value="south-america">South America</option>
+                                        <option value="africa">Africa</option>
+                                        <option value="oceania">Oceania</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="package-duration" class="form-label">Duration</label>
+                                    <select class="form-select" id="package-duration">
+                                        <option value="all" selected>Any Duration</option>
+                                        <option value="short">Short (1-5 days)</option>
+                                        <option value="medium">Medium (6-10 days)</option>
+                                        <option value="long">Long (11+ days)</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="package-budget" class="form-label">Budget Range</label>
+                                    <select class="form-select" id="package-budget">
+                                        <option value="all" selected>All Budgets</option>
+                                        <option value="budget">Budget (Under $1500)</option>
+                                        <option value="mid-range">Mid-Range ($1500-$3000)</option>
+                                        <option value="luxury">Luxury ($3000+)</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="package-type" class="form-label">Package Type</label>
+                                    <select class="form-select" id="package-type">
+                                        <option value="all" selected>All Types</option>
+                                        <option value="family">Family</option>
+                                        <option value="couples">Couples</option>
+                                        <option value="adventure">Adventure</option>
+                                        <option value="luxury">Luxury</option>
+                                        <option value="cultural">Cultural</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">Apply Filters</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-9">
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h2>Featured Packages</h2>
+                            <div class="dropdown">
+                                <button class="btn btn-outline-secondary dropdown-toggle" type="button" id="sortDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Sort By
+                                </button>
+                                <ul class="dropdown-menu" aria-labelledby="sortDropdown">
+                                    <li><a class="dropdown-item" href="#">Popularity</a></li>
+                                    <li><a class="dropdown-item" href="#">Price: Low to High</a></li>
+                                    <li><a class="dropdown-item" href="#">Price: High to Low</a></li>
+                                    <li><a class="dropdown-item" href="#">Duration</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Packages Grid -->
+                    <div class="row">
+                        <!-- European Adventure -->
+                        <div class="col-md-6 mb-4 fade-in" id="european-adventure">
+                            <div class="package-card">
+                                <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80" alt="European Adventure" class="package-img">
+                                <div class="package-content">
+                                    <h3 class="package-title">European Adventure</h3>
+                                    <div class="package-features">
+                                        <p><i class="fas fa-map-marker-alt me-2"></i>Paris, Rome, Barcelona</p>
+                                        <p><i class="fas fa-calendar-alt me-2"></i>10 Days / 9 Nights</p>
+                                        <p><i class="fas fa-utensils me-2"></i>Breakfast Included</p>
+                                    </div>
+                                    <p>Experience the best of Europe with this unforgettable journey through three iconic cities. Explore world-famous landmarks, indulge in delicious cuisine, and immerse yourself in rich European culture.</p>
+                                    <div class="d-flex justify-content-between align-items-center mt-3">
+                                        <div class="package-price">$2,499 per person</div>
+                                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#europeanModal">View Details</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Asian Expedition -->
+                        <div class="col-md-6 mb-4 fade-in" id="asian-expedition">
+                            <div class="package-card">
+                                <img src="https://images.unsplash.com/photo-1571401835393-8c5f35328320?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1548&q=80" alt="Asian Expedition" class="package-img">
+                                <div class="package-content">
+                                    <h3 class="package-title">Asian Expedition</h3>
+                                    <div class="package-features">
+                                        <p><i class="fas fa-map-marker-alt me-2"></i>Tokyo, Seoul, Bangkok</p>
+                                        <p><i class="fas fa-calendar-alt me-2"></i>14 Days / 13 Nights</p>
+                                        <p><i class="fas fa-utensils me-2"></i>All Meals Included</p>
+                                    </div>
+                                    <p>Discover the wonders of Asia on this comprehensive tour through three diverse and fascinating countries. From ancient temples to modern metropolises, experience the perfect blend of tradition and innovation.</p>
+                                    <div class="d-flex justify-content-between align-items-center mt-3">
+                                        <div class="package-price">$3,299 per person</div>
+                                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#asianModal">View Details</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Tropical Paradise -->
+                        <div class="col-md-6 mb-4 fade-in" id="tropical-paradise">
+                            <div class="package-card">
+                                <img src="https://images.unsplash.com/photo-1505228395891-9a51e7e86bf6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1633&q=80" alt="Tropical Paradise" class="package-img">
+                                <div class="package-content">
+                                    <h3 class="package-title">Tropical Paradise</h3>
+                                    <div class="package-features">
+                                        <p><i class="fas fa-map-marker-alt me-2"></i>Bali, Maldives, Fiji</p>
+                                        <p><i class="fas fa-calendar-alt me-2"></i>12 Days / 11 Nights</p>
+                                        <p><i class="fas fa-utensils me-2"></i>All-Inclusive</p>
+                                    </div>
+                                    <p>Escape to paradise with this luxurious island-hopping adventure. Relax on pristine beaches, swim in crystal-clear waters, and enjoy world-class resorts in some of the most beautiful destinations on Earth.</p>
+                                    <div class="d-flex justify-content-between align-items-center mt-3">
+                                        <div class="package-price">$4,199 per person</div>
+                                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#tropicalModal">View Details</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- African Safari -->
+                        <div class="col-md-6 mb-4 fade-in">
+                            <div class="package-card">
+                                <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1736&q=80" alt="African Safari" class="package-img">
+                                <div class="package-content">
+                                    <h3 class="package-title">African Safari</h3>
+                                    <div class="package-features">
+                                        <p><i class="fas fa-map-marker-alt me-2"></i>Kenya, Tanzania, South Africa</p>
+                                        <p><i class="fas fa-calendar-alt me-2"></i>15 Days / 14 Nights</p>
+                                        <p><i class="fas fa-utensils me-2"></i>Full Board</p>
+                                    </div>
+                                    <p>Embark on the adventure of a lifetime with our comprehensive African safari. Witness the majestic wildlife in their natural habitat, experience local cultures, and create memories that will last forever.</p>
+                                    <div class="d-flex justify-content-between align-items-center mt-3">
+                                        <div class="package-price">$5,299 per person</div>
+                                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#africanModal">View Details</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- South American Journey -->
+                        <div class="col-md-6 mb-4 fade-in">
+                            <div class="package-card">
+                                <img src="https://images.unsplash.com/photo-1526392060635-9d6019884377?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80" alt="South American Journey" class="package-img">
+                                <div class="package-content">
+                                    <h3 class="package-title">South American Journey</h3>
+                                    <div class="package-features">
+                                        <p><i class="fas fa-map-marker-alt me-2"></i>Peru, Brazil, Argentina</p>
+                                        <p><i class="fas fa-calendar-alt me-2"></i>16 Days / 15 Nights</p>
+                                        <p><i class="fas fa-utensils me-2"></i>Breakfast & Dinner</p>
+                                    </div>
+                                    <p>Discover the diverse landscapes and vibrant cultures of South America. From ancient ruins to modern cities, this journey takes you through the continent's most iconic destinations.</p>
+                                    <div class="d-flex justify-content-between align-items-center mt-3">
+                                        <div class="package-price">$3,899 per person</div>
+                                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#southAmericanModal">View Details</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Mediterranean Cruise -->
+                        <div class="col-md-6 mb-4 fade-in">
+                            <div class="package-card">
+                                <img src="https://images.unsplash.com/photo-1548574505-5e239809ee19?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1664&q=80" alt="Mediterranean Cruise" class="package-img">
+                                <div class="package-content">
+                                    <h3 class="package-title">Mediterranean Cruise</h3>
+                                    <div class="package-features">
+                                        <p><i class="fas fa-map-marker-alt me-2"></i>Italy, Greece, Croatia, Spain</p>
+                                        <p><i class="fas fa-calendar-alt me-2"></i>11 Days / 10 Nights</p>
+                                        <p><i class="fas fa-utensils me-2"></i>All-Inclusive</p>
+                                    </div>
+                                    <p>Sail through the stunning Mediterranean Sea, stopping at picturesque ports and historic cities. Enjoy luxury accommodations, gourmet dining, and exciting shore excursions throughout your journey.</p>
+                                    <div class="d-flex justify-content-between align-items-center mt-3">
+                                        <div class="package-price">$2,999 per person</div>
+                                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#mediterraneanModal">View Details</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Pagination -->
+                    <nav aria-label="Packages pagination" class="mt-4">
+                        <ul class="pagination justify-content-center">
+                            <li class="page-item disabled">
+                                <a class="page-link" href="#" tabindex="-1" aria-disabled="true">Previous</a>
+                            </li>
+                            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                            <li class="page-item"><a class="page-link" href="#">2</a></li>
+                            <li class="page-item"><a class="page-link" href="#">3</a></li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">Next</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Package Modals -->
+    <!-- European Adventure Modal -->
+    <div class="modal fade" id="europeanModal" tabindex="-1" aria-labelledby="europeanModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="europeanModalLabel">European Adventure Package</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="europeanCarousel" class="carousel slide mb-4" data-bs-ride="carousel">
+                        <div class="carousel-indicators">
+                            <button type="button" data-bs-target="#europeanCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                            <button type="button" data-bs-target="#europeanCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                            <button type="button" data-bs-target="#europeanCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                        </div>
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1473&q=80" class="d-block w-100" alt="Paris">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1696&q=80" class="d-block w-100" alt="Rome">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="https://images.unsplash.com/photo-1539037116277-4db20889f2d4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80" class="d-block w-100" alt="Barcelona">
+                            </div>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#europeanCarousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#europeanCarousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                    
+                    <h5>Package Overview</h5>
+                    <p>Experience the best of Europe with this unforgettable 10-day journey through three iconic cities. Explore world-famous landmarks, indulge in delicious cuisine, and immerse yourself in rich European culture.</p>
+                    
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <h5>Itinerary Highlights</h5>
+                            <ul>
+                                <li><strong>Days 1-3:</strong> Paris - Eiffel Tower, Louvre Museum, Notre-Dame</li>
+                                <li><strong>Days 4-6:</strong> Rome - Colosseum, Vatican City, Roman Forum</li>
+                                <li><strong>Days 7-10:</strong> Barcelona - Sagrada Familia, Park Güell, Gothic Quarter</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Package Includes</h5>
+                            <ul>
+                                <li>9 nights accommodation in 4-star hotels</li>
+                                <li>Daily breakfast</li>
+                                <li>All transfers between cities</li>
+                                <li>Guided tours in each city</li>
+                                <li>Skip-the-line tickets to major attractions</li>
+                                <li>24/7 customer support</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="card mt-4">
+                        <div class="card-body">
+                            <h5 class="card-title">Available Options</h5>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="card mb-3">
+                                        <div class="card-body">
+                                            <h6>Standard Package</h6>
+                                            <p class="mb-1"><small>4-star hotels, breakfast included</small></p>
+                                            <p class="text-primary fw-bold mb-0">$2,499 per person</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="card mb-3">
+                                        <div class="card-body">
+                                            <h6>Premium Package</h6>
+                                            <p class="mb-1"><small>5-star hotels, breakfast & dinner</small></p>
+                                            <p class="text-primary fw-bold mb-0">$3,299 per person</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="card mb-3">
+                                        <div class="card-body">
+                                            <h6>Luxury Package</h6>
+                                            <p class="mb-1"><small>5-star hotels, all meals, private tours</small></p>
+                                            <p class="text-primary fw-bold mb-0">$4,599 per person</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <h5>Booking Information</h5>
+                        <p>Departures available year-round. Prices are based on double occupancy. Single supplement applies. Minimum 2 travelers required.</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <a href="contact.html" class="btn btn-primary">Book Now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Asian Expedition Modal -->
+    <div class="modal fade" id="asianModal" tabindex="-1" aria-labelledby="asianModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="asianModalLabel">Asian Expedition Package</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="asianCarousel" class="carousel slide mb-4" data-bs-ride="carousel">
+                        <div class="carousel-indicators">
+                            <button type="button" data-bs-target="#asianCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                            <button type="button" data-bs-target="#asianCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                            <button type="button" data-bs-target="#asianCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                        </div>
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img src="https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1736&q=80" class="d-block w-100" alt="Tokyo">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="https://images.unsplash.com/photo-1603852452515-2dc92bd9c6f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80" class="d-block w-100" alt="Seoul">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="https://images.unsplash.com/photo-1508009603885-50cf7c579365?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1750&q=80" class="d-block w-100" alt="Bangkok">
+                            </div>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#asianCarousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#asianCarousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                    
+                    <h5>Package Overview</h5>
+                    <p>Discover the wonders of Asia on this comprehensive 14-day tour through three diverse and fascinating countries. From ancient temples to modern metropolises, experience the perfect blend of tradition and innovation.</p>
+                    
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <h5>Itinerary Highlights</h5>
+                            <ul>
+                                <li><strong>Days 1-5:</strong> Tokyo - Shibuya, Asakusa, Mt. Fuji day trip</li>
+                                <li><strong>Days 6-9:</strong> Seoul - Gyeongbokgung Palace, Bukchon Hanok Village</li>
+                                <li><strong>Days 10-14:</strong> Bangkok - Grand Palace, Floating Markets, Ayutthaya</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Package Includes</h5>
+                            <ul>
+                                <li>13 nights accommodation in 4-star hotels</li>
+                                <li>All meals included (breakfast, lunch, dinner)</li>
+                                <li>International and domestic flights</li>
+                                <li>Private transportation throughout</li>
+                                <li>English-speaking guides</li>
+                                <li>All entrance fees to attractions</li>
+                                <li>Cultural experiences and workshops</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="card mt-4">
+                        <div class="card-body">
+                            <h5 class="card-title">Available Options</h5>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="card mb-3">
+                                        <div class="card-body">
+                                            <h6>Standard Package</h6>
+                                            <p class="mb-1"><small>4-star hotels, all meals</small></p>
+                                            <p class="text-primary fw-bold mb-0">$3,299 per person</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="card mb-3">
+                                        <div class="card-body">
+                                            <h6>Premium Package</h6>
+                                            <p class="mb-1"><small>5-star hotels, all meals, premium experiences</small></p>
+                                            <p class="text-primary fw-bold mb-0">$4,499 per person</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="card mb-3">
+                                        <div class="card-body">
+                                            <h6>Family Package</h6>
+                                            <p class="mb-1"><small>4-star hotels, all meals, kid-friendly activities</small></p>
+                                            <p class="text-primary fw-bold mb-0">$2,999 per person</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <h5>Booking Information</h5>
+                        <p>Monthly departures available. Prices are based on double occupancy. Single supplement applies. Minimum 2 travelers required. Visa requirements may apply.</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <a href="contact.html" class="btn btn-primary">Book Now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h5 class="text-uppercase mb-4">Travel Smart</h5>
+                    <p>Your ultimate travel companion for planning unforgettable journeys around the world. We make travel planning smart, easy, and enjoyable.</p>
+                    <div class="social-icons">
+                        <a href="#" class="me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="me-3"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4 mb-lg-0">
+                    <h6 class="text-uppercase mb-4">Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="footer-link">Home</a></li>
+                        <li><a href="destinations.html" class="footer-link">Destinations</a></li>
+                        <li><a href="packages.html" class="footer-link">Packages</a></li>
+                        <li><a href="about.html" class="footer-link">About Us</a></li>
+                        <li><a href="contact.html" class="footer-link">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                    <h6 class="text-uppercase mb-4">Popular Packages</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#european-adventure" class="footer-link">European Adventure</a></li>
+                        <li><a href="#asian-expedition" class="footer-link">Asian Expedition</a></li>
+                        <li><a href="#tropical-paradise" class="footer-link">Tropical Paradise</a></li>
+                        <li><a href="#" class="footer-link">African Safari</a></li>
+                        <li><a href="#" class="footer-link">South American Journey</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h6 class="text-uppercase mb-4">Newsletter</h6>
+                    <p class="mb-3">Subscribe to our newsletter for travel tips and exclusive offers.</p>
+                    <form>
+                        <div class="input-group mb-3">
+                            <input type="email" class="form-control" placeholder="Your Email" aria-label="Your Email">
+                            <button class="btn btn-primary" type="button">Subscribe</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <hr class="my-4 bg-light">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0">&copy; 2025 Travel Smart. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <ul class="list-inline mb-0">
+                        <li class="list-inline-item"><a href="#" class="text-white">Privacy Policy</a></li>
+                        <li class="list-inline-item">•</li>
+                        <li class="list-inline-item"><a href="#" class="text-white">Terms of Use</a></li>
+                        <li class="list-inline-item">•</li>
+                        <li class="list-inline-item"><a href="#" class="text-white">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/script.js"></script>
+</body>
+</html>

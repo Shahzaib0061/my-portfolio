@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wemeet Pro | The Global Stage</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { poppins: ['Poppins', 'sans-serif'] },
+                    colors: { darkBg: '#0B0F19', primary: '#7C3AED', accent: '#38BDF8', card: '#161B22' }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+
+    <style>
+        body { background-color: #0B0F19; color: #E2E8F0; overflow-x: hidden; }
+        
+        /* THE PREMIUM GLASS STYLE */
+        .glass { 
+            background: rgba(17, 24, 39, 0.7); 
+            backdrop-filter: blur(20px); 
+            border: 1px solid rgba(255, 255, 255, 0.08); 
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1); /* Ultra smooth curve */
+        }
+        
+        /* SMOOTH HOVER EFFECTS */
+        .glass:hover { 
+            transform: translateY(-8px) scale(1.015);
+            background: rgba(17, 24, 39, 0.85);
+            border-color: rgba(124, 58, 237, 0.4);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(124, 58, 237, 0.1);
+        }
+
+        .text-gradient { background: linear-gradient(to right, #7C3AED, #38BDF8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        
+        /* ADVANCED LIQUID LOADER */
+        #loader {
+            position: fixed; inset: 0; z-index: 9999; background: #0B0F19;
+            display: flex; justify-content: center; align-items: center; transition: opacity 0.8s ease;
+        }
+        .liquid-dot {
+            width: 18px; height: 18px; background: #7C3AED; border-radius: 50%;
+            margin: 8px; animation: liquid 1.2s infinite ease-in-out;
+        }
+        @keyframes liquid {
+            0%, 100% { transform: scale(1); filter: blur(0px); }
+            50% { transform: scale(2.2); filter: blur(2px); opacity: 0.6; }
+        }
+
+        /* PAGE TRANSITIONS */
+        .page-view { display: none; opacity: 0; transform: translateY(15px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .page-view.active { display: block; opacity: 1; transform: translateY(0); }
+        
+        /* SCROLL REVEAL */
+        .reveal { opacity: 0; transform: translateY(40px); transition: 1.2s all cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        #profileSidebar { transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); z-index: 1000; }
+        .sidebar-hidden { transform: translateX(100%); }
+
+        .floating { animation: float 6s ease-in-out infinite; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* BUTTONS */
+        button { transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important; }
+        button:hover { transform: scale(1.05); filter: brightness(1.1); }
+    </style>
+</head>
+<body class="font-poppins">
+
+    <div id="loader">
+        <div class="liquid-dot" style="animation-delay: 0s"></div>
+        <div class="liquid-dot" style="animation-delay: 0.2s"></div>
+        <div class="liquid-dot" style="animation-delay: 0.4s"></div>
+    </div>
+
+    <nav class="fixed w-full top-0 z-[100] glass py-4 px-6 border-b-0 shadow-lg">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="#home" class="flex items-center gap-2">
+                <div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center shadow-lg"><i class="fa-solid fa-tower-broadcast text-white"></i></div>
+                <span class="text-2xl font-bold tracking-tighter text-white">WEMEET</span>
+            </a>
+
+            <div class="hidden md:flex gap-8 items-center text-sm font-medium text-gray-400">
+                <a href="#home" class="hover:text-white transition-colors">Home</a>
+                <a href="#features" class="hover:text-white transition-colors">Features</a>
+                <a href="#pricing" class="hover:text-white transition-colors">Pricing</a>
+                <a href="#about" class="hover:text-white transition-colors">About Us</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <div id="loggedOutUI" class="flex gap-4">
+                    <button onclick="openModal('loginModal')" class="text-sm font-semibold hover:text-white">Login</button>
+                    <button onclick="openModal('registerModal')" class="bg-primary px-6 py-2 rounded-full text-sm font-bold shadow-lg text-white">Join Free</button>
+                </div>
+                <div id="loggedInUI" class="hidden flex items-center gap-3 cursor-pointer" onclick="toggleSidebar(true)">
+                    <img id="navAvatar" src="https://ui-avatars.com/api/?name=User&background=7C3AED&color=fff" class="w-10 h-10 rounded-full border-2 border-primary">
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-20">
+        
+        <div id="view-home" class="page-view active">
+            <section class="min-h-screen flex flex-col items-center justify-center text-center px-6 relative">
+                <div class="reveal">
+                    <h1 class="text-6xl md:text-9xl font-extrabold text-white leading-tight mb-6">Broadcast Your <br> <span class="text-gradient">Vision</span></h1>
+                    <p class="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto mb-10">The world's most stable platform for digital summits and live 4K webinars.</p>
+                    <button onclick="openModal('registerModal')" class="bg-primary px-12 py-5 rounded-2xl font-bold text-white shadow-2xl">Start Your Event</button>
+                </div>
+                <div class="mt-20 w-full max-w-5xl px-4 reveal floating">
+                    <img src="https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?auto=format&fit=crop&q=80&w=1200" class="rounded-[3rem] border border-white/10 shadow-2xl">
+                </div>
+            </section>
+
+            <section class="py-32 container mx-auto px-6 reveal">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
+                    <h2 class="text-5xl font-bold text-white">Live <span class="text-primary">Now</span></h2>
+                    <p class="text-gray-500 max-w-md">Join real-time sessions from tech leaders.</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-10">
+                    <div class="glass p-6 rounded-[2.5rem]">
+                        <img src="https://images.unsplash.com/photo-1762968286778-60e65336d5ca?q=80&w=913&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="w-full h-64 object-cover rounded-[2rem] mb-6">
+                        <span class="bg-red-600 px-3 py-1 rounded-full text-[10px] font-bold animate-pulse">LIVE</span>
+                        <h3 class="text-2xl font-bold text-white mt-4">AI Revolution 2026</h3>
+                    </div>
+                    <div class="glass p-6 rounded-[2.5rem]">
+                        <img src="https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&q=80&w=600" class="w-full h-64 object-cover rounded-[2rem] mb-6">
+                        <span class="bg-primary px-3 py-1 rounded-full text-[10px] font-bold">WORKSHOP</span>
+                        <h3 class="text-2xl font-bold text-white mt-4">Creative Coding</h3>
+                    </div>
+                    <div class="glass p-6 rounded-[2.5rem]">
+                        <img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&q=80&w=600" class="w-full h-64 object-cover rounded-[2rem] mb-6">
+                        <span class="bg-accent px-3 py-1 rounded-full text-[10px] font-bold">SEMINAR</span>
+                        <h3 class="text-2xl font-bold text-white mt-4">Future of Work</h3>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-32 reveal">
+                <div class="container mx-auto px-6 glass p-12 rounded-[3.5rem] flex flex-col md:flex-row items-center gap-16">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=600" class="rounded-[2.5rem] flex-1 max-w-md shadow-2xl transition-transform hover:rotate-2">
+                    <div class="flex-1">
+                        <h2 class="text-5xl font-bold text-white mb-6">Learn from <span class="text-gradient">Experts</span></h2>
+                        <p class="text-gray-400 text-lg mb-10 leading-relaxed">Our speakers include world-class designers and tech pioneers who share their secrets exclusively on Wemeet.</p>
+                        <div class="grid grid-cols-2 gap-8">
+                            <div class="glass p-4 rounded-2xl"><p class="text-4xl font-bold text-primary">500+</p><p class="text-xs text-gray-500">Verified Experts</p></div>
+                            <div class="glass p-4 rounded-2xl"><p class="text-4xl font-bold text-accent">98%</p><p class="text-xs text-gray-500">Global Rating</p></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-32 reveal">
+                <div class="container mx-auto px-6 grid md:grid-cols-2 gap-20 items-center">
+                    <div>
+                        <h2 class="text-5xl font-bold text-white mb-8">Real-time <span class="text-accent">Chat</span></h2>
+                        <p class="text-gray-400 text-lg mb-8">Participate in live Q&A sessions and instantly feel the pulse of the audience with live reactions.</p>
+                        <div class="glass p-6 rounded-2xl mb-4 flex items-center gap-4">
+                            <i class="fa-solid fa-comments text-primary text-2xl"></i>
+                            <span class="font-bold text-white">Smart Q&A Threading</span>
+                        </div>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=800" class="rounded-[3rem] shadow-2xl">
+                </div>
+            </section>
+
+            <section class="py-32 reveal">
+                <div class="container mx-auto px-6 text-center">
+                    <h2 class="text-5xl font-bold text-white mb-16">The Broadcasting <span class="text-primary">Engine</span></h2>
+                    <div class="grid md:grid-cols-4 gap-8">
+                        <div class="glass p-8 rounded-3xl"><i class="fa-solid fa-bolt text-primary text-3xl mb-4"></i><h4 class="font-bold text-white">Fast Sync</h4></div>
+                        <div class="glass p-8 rounded-3xl"><i class="fa-solid fa-shield text-accent text-3xl mb-4"></i><h4 class="font-bold text-white">Secure</h4></div>
+                        <div class="glass p-8 rounded-3xl"><i class="fa-solid fa-globe text-primary text-3xl mb-4"></i><h4 class="font-bold text-white">Global CDN</h4></div>
+                        <div class="glass p-8 rounded-3xl"><i class="fa-solid fa-video text-accent text-3xl mb-4"></i><h4 class="font-bold text-white">4K Native</h4></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="view-about" class="page-view container mx-auto px-6 py-20">
+            <h2 class="text-6xl font-bold text-white text-center mb-16">Our <span class="text-gradient">Mission</span></h2>
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=800" class="rounded-[3rem]">
+                <div>
+                    <h3 class="text-3xl font-bold text-white mb-6">Connected Anywhere</h3>
+                    <p class="text-gray-400 leading-relaxed mb-6">Wemeet bridges the digital gap, making high-end broadcasting accessible to everyone, from solo creators to enterprise giants.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-pricing" class="page-view container mx-auto px-6 py-20">
+            <h2 class="text-6xl font-bold text-white text-center mb-16">Simple <span class="text-accent">Plans</span></h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass p-10 rounded-[3rem] text-center">
+                    <h3 class="text-xl font-bold text-gray-500">Starter</h3>
+                    <div class="text-5xl font-bold text-white my-6">$0</div>
+                    <button class="w-full py-4 rounded-xl border border-white/10 hover:bg-white/5">Start Free</button>
+                </div>
+                <div class="glass p-10 rounded-[3rem] text-center border-2 border-primary scale-105">
+                    <h3 class="text-xl font-bold text-white">Pro Studio</h3>
+                    <div class="text-5xl font-bold text-white my-6">$29</div>
+                    <button class="w-full py-4 rounded-xl bg-primary font-bold text-white shadow-lg">Upgrade Now</button>
+                </div>
+                <div class="glass p-10 rounded-[3rem] text-center">
+                    <h3 class="text-xl font-bold text-gray-500">Enterprise</h3>
+                    <div class="text-5xl font-bold text-white my-6">$99</div>
+                    <button class="w-full py-4 rounded-xl border border-white/10 hover:bg-white/5">Contact Sales</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-features" class="page-view container mx-auto px-6 py-20">
+            <h2 class="text-5xl font-bold text-white text-center mb-16">The <span class="text-primary">Toolbox</span></h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="glass p-10 rounded-[2.5rem] flex gap-6">
+                    <i class="fa-solid fa-chart-line text-primary text-4xl"></i>
+                    <div><h4 class="text-2xl font-bold text-white">Deep Metrics</h4><p class="text-gray-500">Understand your audience like never before.</p></div>
+                </div>
+                <div class="glass p-10 rounded-[2.5rem] flex gap-6">
+                    <i class="fa-solid fa-wand-magic-sparkles text-accent text-4xl"></i>
+                    <div><h4 class="text-2xl font-bold text-white">Auto Moderation</h4><p class="text-gray-500">AI-powered chat filtering and safety.</p></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="registerModal" class="fixed inset-0 z-[200] bg-darkBg/95 backdrop-blur-xl hidden flex items-center justify-center p-6">
+        <div class="glass p-10 rounded-[3rem] w-full max-w-md relative scale-up">
+            <button onclick="closeModal('registerModal')" class="absolute top-6 right-6 text-gray-500 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            <h2 class="text-3xl font-bold text-white mb-8">Register</h2>
+            <div class="space-y-4">
+                <input type="text" id="regName" placeholder="Full Name" class="w-full bg-white/5 border border-white/10 p-4 rounded-xl text-white outline-none focus:border-primary transition-all">
+                <input type="email" id="regEmail" placeholder="Email" class="w-full bg-white/5 border border-white/10 p-4 rounded-xl text-white outline-none focus:border-primary transition-all">
+                <input type="password" id="regPass" placeholder="Password" class="w-full bg-white/5 border border-white/10 p-4 rounded-xl text-white outline-none focus:border-primary transition-all">
+                <button onclick="processRegistration()" class="w-full bg-primary py-4 rounded-xl font-bold text-lg text-white">Create Account</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="loginModal" class="fixed inset-0 z-[200] bg-darkBg/95 backdrop-blur-xl hidden flex items-center justify-center p-6">
+        <div class="glass p-10 rounded-[3rem] w-full max-w-md relative scale-up">
+            <button onclick="closeModal('loginModal')" class="absolute top-6 right-6 text-gray-500 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            <h2 class="text-3xl font-bold text-white mb-8">Sign In</h2>
+            <div class="space-y-4">
+                <input type="email" id="loginEmail" placeholder="Email" class="w-full bg-white/5 border border-white/10 p-4 rounded-xl text-white outline-none focus:border-primary transition-all">
+                <input type="password" id="loginPass" placeholder="Password" class="w-full bg-white/5 border border-white/10 p-4 rounded-xl text-white outline-none focus:border-primary transition-all">
+                <button onclick="processLogin()" class="w-full bg-primary py-4 rounded-xl font-bold text-lg text-white">Sign In</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="profileSidebar" class="fixed top-0 right-0 h-full w-80 glass sidebar-hidden p-10">
+        <button onclick="toggleSidebar(false)" class="absolute top-6 right-6 text-gray-500 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+        <div class="flex flex-col items-center mt-12">
+            <img id="sideAv" src="https://ui-avatars.com/api/?name=User&background=7C3AED&color=fff" class="w-24 h-24 rounded-full border-4 border-primary">
+            <h3 id="sideName" class="text-xl font-bold text-white mt-4">Username</h3>
+            <button onclick="location.reload()" class="mt-12 w-full border border-red-500/30 text-red-500 py-3 rounded-xl font-bold hover:bg-red-500 hover:text-white">Log Out</button>
+        </div>
+    </div>
+
+    <script>
+        let isLoggedIn = false;
+
+        // LOADER
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').style.opacity = '0';
+                setTimeout(() => document.getElementById('loader').style.display = 'none', 800);
+            }, 1000);
+        });
+
+        // ROUTING
+        function handleRouting() {
+            const hash = window.location.hash || '#home';
+            const page = hash.substring(1);
+            const protectedPages = ['features', 'pricing', 'about'];
+
+            if(protectedPages.includes(page) && !isLoggedIn) {
+                Swal.fire({ title: 'Welcome', text: 'Register to continue', icon: 'info', background: '#111827', color: '#fff' });
+                window.location.hash = '#home';
+                openModal('registerModal');
+                return;
+            }
+
+            document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active'));
+            const target = document.getElementById('view-' + page);
+            if(target) target.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        window.addEventListener('hashchange', handleRouting);
+        window.addEventListener('load', handleRouting);
+
+        // AUTH
+        function processRegistration() {
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const pass = document.getElementById('regPass').value;
+            if(!name || !email || !pass) return;
+
+            document.getElementById('loginEmail').value = email;
+            document.getElementById('loginPass').value = pass;
+            document.getElementById('sideName').innerText = name;
+            
+            closeModal('registerModal');
+            openModal('loginModal');
+        }
+
+        function processLogin() {
+            isLoggedIn = true;
+            closeModal('loginModal');
+            document.getElementById('loggedOutUI').classList.add('hidden');
+            document.getElementById('loggedInUI').classList.remove('hidden');
+            Swal.fire({ title: 'Success!', icon: 'success', background: '#111827', color: '#fff', timer: 1000, showConfirmButton: false });
+        }
+
+        function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+        function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+        function toggleSidebar(show) { document.getElementById('profileSidebar').classList.toggle('sidebar-hidden', !show); }
+
+        // REVEAL
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        const lenis = new Lenis();
+        function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+        requestAnimationFrame(raf);
+    </script>
+</body>
+</html>

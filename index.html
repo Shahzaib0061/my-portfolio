@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Syed Shahzaib Ali Shah | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* --- LOADER & SMOOTH SCROLL STYLES --- */
+        html.lenis { height: auto; }
+        .lenis.lenis-smooth { scroll-behavior: auto !important; }
+        .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+        .lenis.lenis-stopped { overflow: hidden; }
+
+        #loader-wrapper {
+            position: fixed; inset: 0; z-index: 100; background: #050810;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            transition: transform 0.8s cubic-bezier(0.87, 0, 0.13, 1);
+        }
+        .loader-orbit {
+            width: 100px; height: 100px; border: 2px solid rgba(212, 255, 89, 0.1);
+            border-radius: 50%; position: relative; display: flex; align-items: center; justify-content: center;
+        }
+        .loader-spin {
+            width: 100%; height: 100%; border-top: 2px solid #D4FF59;
+            border-radius: 50%; position: absolute; animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        body { font-family: 'Poppins', sans-serif; background-color: #050810; color: white; overflow-x: hidden; }
+        .neon-text { color: #D4FF59; text-shadow: 0 0 10px rgba(212, 255, 89, 0.5); }
+        .neon-bg { background-color: #D4FF59; }
+        .neon-border { border: 1px solid #D4FF59; }
+        .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .hero-gradient { background: radial-gradient(circle at center, #1a2a4a 0%, #050810 70%); }
+        
+        /* --- PROFESSIONAL INFINITE LOOP LOGIC --- */
+        @keyframes scroll {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); } 
+        }
+        .slider-track { 
+            display: flex; 
+            width: max-content;
+            animation: scroll 45s linear infinite; 
+        }
+        .slider-track:hover { animation-play-state: paused; }
+
+        .slider-item {
+            flex-shrink: 0;
+            font-size: 2.25rem;
+            font-weight: 700;
+            opacity: 0.2;
+            padding: 0 3rem;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .blob {
+            position: absolute; width: 400px; height: 400px; background: rgba(212, 255, 89, 0.05);
+            filter: blur(80px); border-radius: 50%; z-index: -1;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loader-wrapper">
+        <div class="loader-orbit">
+            <div class="loader-spin"></div>
+            <div class="text-[#D4FF59] font-bold text-xl"><span id="load-percent">0</span>%</div>
+        </div>
+        <div class="mt-8 tracking-[0.3em] text-xs uppercase opacity-50 neon-text">Initializing Experience</div>
+    </div>
+
+    <nav class="fixed w-full z-50 glass py-4">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="#home" class="text-xl font-bold tracking-tighter nav-link">SYED <span class="neon-text">SHAHZAIB</span></a>
+            
+            <div class="hidden md:flex space-x-8 text-sm uppercase tracking-widest">
+                <a href="#who-am-i" class="hover:text-[#D4FF59] transition nav-link">About Me</a>
+                <a href="#skills" class="hover:text-[#D4FF59] transition nav-link">Skills</a>
+                <a href="#projects" class="hover:text-[#D4FF59] transition nav-link">Projects</a>
+            </div>
+            <a href="#contact" class="px-6 py-2 border neon-border rounded-full text-xs uppercase hover:bg-[#D4FF59] hover:text-black transition duration-300 nav-link">Contact <i data-lucide="arrow-up-right" class="inline w-4 h-4 ml-1"></i></a>
+        </div>
+    </nav>
+
+    <section id="home" class="relative min-h-screen flex flex-col items-center justify-center pt-20 hero-gradient">
+        <div class="blob top-20 left-10"></div>
+        <div class="blob bottom-20 right-10" style="background: rgba(65, 105, 225, 0.1);"></div>
+
+        <div class="text-center z-10" data-aos="fade-up">
+            <h2 class="text-2xl md:text-3xl font-light">I'm <span class="neon-text font-bold">Syed Shahzaib Ali Shah</span></h2>
+            <h1 class="text-5xl md:text-8xl font-bold mt-2 mb-8 tracking-tight">Full Stack Developer</h1>
+            
+            <div class="relative inline-block mt-8">
+                <div class="w-64 h-64 md:w-80 md:h-80 rounded-3xl overflow-hidden border-4 border-white/10 shadow-2xl mx-auto">
+                    <img src="./images/my pic.jpeg" alt="Syed Shahzaib" class="w-full h-full object-cover">
+                </div>
+                
+                <div class="absolute -left-16 md:-left-32 top-10 glass p-4 rounded-xl w-40 text-left hidden sm:block" data-aos="fade-right" data-aos-delay="200">
+                    <p class="text-[10px] uppercase text-gray-400">Client Review</p>
+                    <p class="text-xs mt-1 italic">"Outstanding Web Developer, Exceeded All Expectations."</p>
+                </div>
+
+                <div class="absolute -right-16 md:-right-32 bottom-10 glass p-4 rounded-xl w-48 text-left hidden sm:block" data-aos="fade-left" data-aos-delay="400">
+                    <p class="text-[10px] uppercase text-gray-400 mb-2">My Expertise</p>
+                    <div class="space-y-2">
+                        <div>
+                            <div class="flex justify-between text-[10px] mb-1"><span>BACKEND</span><span>88%</span></div>
+                            <div class="h-1 bg-gray-700 rounded-full"><div class="h-full neon-bg w-[88%]"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-[10px] mb-1"><span>FRONTEND</span><span>93%</span></div>
+                            <div class="h-1 bg-gray-700 rounded-full"><div class="h-full bg-blue-500 w-[93%]"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="who-am-i" class="py-24 container mx-auto px-6">
+        <div class="flex flex-col md:flex-row items-center gap-10 md:gap-16">
+            <div class="md:w-1/2 relative flex justify-center" data-aos="fade-right">
+                <div class="w-full max-sm aspect-[3/4] rounded-3xl overflow-hidden shadow-2xl border-4 border-white/10">
+                    <img src="./images/my pic 2.jpeg" class="w-full h-full object-cover" alt="Syed Shahzaib Profile">
+                </div>
+            </div>
+            <div class="md:w-1/2 space-y-6" data-aos="fade-left">
+                <h3 class="text-4xl font-bold uppercase tracking-tighter">Who Am <span class="neon-text">I?</span></h3>
+                <p class="text-gray-400 leading-relaxed text-lg">
+                    I am a Full Stack Developer with strong expertise in frontend development. I specialize in building responsive and user-friendly web applications using <b>React.js</b> and <b>Next.js</b>. 
+                </p>
+                <p class="text-gray-400 leading-relaxed">
+                    I also have experience with backend technologies such as Node.js (Express.js), PHP, and MongoDB, enabling me to create complete end-to-end solutions. Looking for a Frontend Developer Internship to contribute to innovative projects.
+                </p>
+                <div class="pt-4">
+                    <a href="#projects" class="neon-bg text-black px-8 py-3 rounded-full font-bold text-xs uppercase nav-link">Show My Projects</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="py-24 bg-[#080b15]">
+        <div class="container mx-auto px-6">
+            <h3 class="text-center text-4xl font-bold mb-16 uppercase">My <span class="neon-text">Skills</span></h3>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6">
+                <div class="glass p-8 rounded-2xl flex flex-col items-center group hover:neon-border transition" data-aos="zoom-in">
+                    <i data-lucide="layers" class="w-12 h-12 mb-4 group-hover:neon-text"></i>
+                    <p class="font-bold">React.js</p>
+                </div>
+                <div class="glass p-8 rounded-2xl flex flex-col items-center group hover:neon-border transition" data-aos="zoom-in" data-aos-delay="100">
+                    <i data-lucide="code-2" class="w-12 h-12 mb-4 group-hover:neon-text"></i>
+                    <p class="font-bold">Next.js</p>
+                </div>
+                <div class="glass p-8 rounded-2xl flex flex-col items-center group hover:neon-border transition" data-aos="zoom-in" data-aos-delay="200">
+                    <i data-lucide="box" class="w-12 h-12 mb-4 group-hover:neon-text"></i>
+                    <p class="font-bold">Three.js</p>
+                </div>
+                <div class="glass p-8 rounded-2xl flex flex-col items-center group hover:neon-border transition" data-aos="zoom-in" data-aos-delay="300">
+                    <i data-lucide="zap" class="w-12 h-12 mb-4 group-hover:neon-text"></i>
+                    <p class="font-bold">GSAP</p>
+                </div>
+                <div class="glass p-8 rounded-2xl flex flex-col items-center group hover:neon-border transition" data-aos="zoom-in" data-aos-delay="400">
+                    <i data-lucide="move" class="w-12 h-12 mb-4 group-hover:neon-text"></i>
+                    <p class="font-bold">Framer Motion</p>
+                </div>
+                <div class="glass p-8 rounded-2xl flex flex-col items-center group hover:neon-border transition" data-aos="zoom-in" data-aos-delay="100">
+                    <i data-lucide="layout" class="w-12 h-12 mb-4 group-hover:neon-text"></i>
+                    <p class="font-bold">Bootstrap</p>
+                </div>
+                <div class="glass p-8 rounded-2xl flex flex-col items-center group hover:neon-border transition" data-aos="zoom-in" data-aos-delay="200">
+                    <i data-lucide="database" class="w-12 h-12 mb-4 group-hover:neon-text"></i>
+                    <p class="font-bold">MongoDB</p>
+                </div>
+                <div class="glass p-8 rounded-2xl flex flex-col items-center group hover:neon-border transition" data-aos="zoom-in" data-aos-delay="300">
+                    <i data-lucide="server" class="w-12 h-12 mb-4 group-hover:neon-text"></i>
+                    <p class="font-bold">Node.js</p>
+                </div>
+
+                <div class="glass p-8 rounded-2xl flex flex-col items-center justify-center bg-white/5 border-none col-span-2 lg:col-span-2" data-aos="zoom-in" data-aos-delay="500">
+                    <h4 class="text-6xl font-bold neon-text">4+</h4>
+                    <p class="text-[10px] uppercase tracking-widest text-center mt-2">Years Project Experience</p>
+                    <button class="mt-4 text-[10px] underline neon-text">DOWNLOAD MY CV</button>
+                </div>
+            </div>
+
+            <div class="mt-24 overflow-hidden relative">
+                <div class="slider-track">
+                    <span class="slider-item">Framer Motion</span>
+                    <span class="slider-item">Three.js</span>
+                    <span class="slider-item">GSAP</span>
+                    <span class="slider-item">Bootstrap</span>
+                    <span class="slider-item">Tailwind CSS</span>
+                    <span class="slider-item">Axios</span>
+                    <span class="slider-item">Firebase</span>
+                    <span class="slider-item">Redux</span>
+                    <span class="slider-item">Laravel</span>
+                    <span class="slider-item">PHP</span>
+                    <span class="slider-item">Framer Motion</span>
+                    <span class="slider-item">Three.js</span>
+                    <span class="slider-item">GSAP</span>
+                    <span class="slider-item">Bootstrap</span>
+                    <span class="slider-item">Tailwind CSS</span>
+                    <span class="slider-item">Axios</span>
+                    <span class="slider-item">Firebase</span>
+                    <span class="slider-item">Redux</span>
+                    <span class="slider-item">Laravel</span>
+                    <span class="slider-item">PHP</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-24 container mx-auto px-6">
+        <div class="flex flex-col md:flex-row gap-12">
+            <div class="md:w-1/3">
+                <h3 class="text-5xl font-bold leading-tight uppercase">The Works Closest To <span class="neon-text">My Heart</span></h3>
+                <button class="mt-10 neon-bg text-black px-8 py-3 rounded-full font-bold text-xs uppercase nav-link" href="#projects">Show My Projects</button>
+            </div>
+            <div class="md:w-2/3 grid md:grid-cols-2 gap-8">
+                <div class="group relative overflow-hidden rounded-3xl h-[400px]" data-aos="fade-up">
+                    <img src="https://images.unsplash.com/photo-1632972468847-eee9abca0947?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="w-full h-full object-cover transition duration-500 group-hover:scale-110" alt="Project">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent p-8 flex flex-col justify-end">
+                        <h4 class="text-2xl font-bold">Wee Meet</h4>
+                        <p class="text-sm text-gray-300 mb-4">Broadcast Your Vision</p>
+                        <div class="flex gap-4">
+                            <a href="./webs/We-Meet/index.html" class="text-xs font-bold neon-text uppercase">Live Demo</a>
+                           
+                        </div>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-3xl h-[400px] mt-12" data-aos="fade-up" data-aos-delay="200">
+                    <img src="https://plus.unsplash.com/premium_photo-1681488267974-2e8438b60d4f?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="w-full h-full object-cover transition duration-500 group-hover:scale-110" alt="Project">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent p-8 flex flex-col justify-end">
+                        <h4 class="text-2xl font-bold">Travel Smart</h4>
+                        <p class="text-sm text-gray-300 mb-4">Discover the World with Travel Smart</p>
+                        <div class="flex gap-4">
+                            <a href="./webs/_workspace_travel-smart/travel-smart/index.html" class="text-xs font-bold neon-text uppercase">Live Demo</a>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-24 bg-white text-black rounded-t-[50px]">
+        <div class="container mx-auto px-6 max-w-4xl text-center">
+            <h3 class="text-5xl font-bold mb-12 tracking-tighter">LET’S HAVE A CHAT</h3>
+            
+            <form id="contactForm" class="space-y-6">
+                <input type="text" placeholder="YOUR NAME" required class="w-full p-4 bg-gray-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#D4FF59]">
+                <input type="email" placeholder="EMAIL ADDRESS" required class="w-full p-4 bg-gray-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#D4FF59]">
+                <textarea placeholder="CHAT HERE" rows="4" required class="w-full p-4 bg-gray-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#D4FF59]"></textarea>
+                <button type="submit" class="w-full neon-bg p-4 rounded-xl font-bold uppercase tracking-widest hover:brightness-90 transition">Submit Here</button>
+            </form>
+            
+            <div class="mt-16 flex justify-center space-x-8">
+                <a href="#" class="hover:neon-text transition"><i data-lucide="linkedin"></i></a>
+                <a href="#" class="hover:neon-text transition"><i data-lucide="github"></i></a>
+                <a href="#" class="hover:neon-text transition"><i data-lucide="mail"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.34/dist/lenis.min.js"></script>
+    <script>
+        // 1. LOADER LOGIC
+        window.addEventListener('load', () => {
+            let percentage = 0;
+            const loaderPercent = document.getElementById('load-percent');
+            const loaderWrapper = document.getElementById('loader-wrapper');
+            
+            const interval = setInterval(() => {
+                percentage += Math.floor(Math.random() * 10) + 1;
+                if (percentage >= 100) {
+                    percentage = 100;
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        loaderWrapper.style.transform = 'translateY(-100%)';
+                    }, 500);
+                }
+                loaderPercent.innerText = percentage;
+            }, 50);
+        });
+
+        // 2. LENIS SMOOTH SCROLLING
+        const lenis = new Lenis();
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        // 3. SMOOTH NAVIGATION
+        document.querySelectorAll('.nav-link').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const targetId = this.getAttribute('href');
+                if (targetId && targetId.startsWith('#')) {
+                    e.preventDefault();
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        lenis.scrollTo(targetElement, {
+                            offset: 0,
+                            duration: 1.5,
+                            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t))
+                        });
+                    }
+                }
+            });
+        });
+
+        // 4. INITIALIZE AOS & ICONS
+        AOS.init({ duration: 1000, once: true });
+        lucide.createIcons();
+
+        // 5. CONTACT FORM
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you, Shahzaib! Your message has been sent successfully.');
+            this.reset();
+        });
+
+        // 6. PARALLAX EFFECT
+        document.addEventListener('mousemove', (e) => {
+            const amount = 20;
+            const x = (e.clientX / window.innerWidth - 0.5) * amount;
+            const y = (e.clientY / window.innerHeight - 0.5) * amount;
+            document.querySelectorAll('.glass').forEach(card => {
+                card.style.transform = `translate(${x}px, ${y}px)`;
+            });
+        });
+    </script>
+</body>
+</html>

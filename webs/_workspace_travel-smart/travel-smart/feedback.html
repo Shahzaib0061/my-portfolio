@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback - Travel Smart</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top custom-navbar">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-plane-departure me-2"></i>
+                <span class="brand-text">Travel Smart</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="destinations.html">Destinations</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="packages.html">Packages</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="feedback.html">Feedback</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="sitemap.html">Sitemap</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <h1 class="page-title text-center">Share Your Feedback</h1>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="container">
+        <nav aria-label="breadcrumb" class="custom-breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Feedback</li>
+            </ol>
+        </nav>
+    </div>
+
+    <!-- Feedback Form Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 fade-in">
+                    <div class="contact-form">
+                        <h2 class="mb-4">We Value Your Opinion</h2>
+                        <p class="mb-4">Your feedback helps us improve our services and create better travel experiences for everyone. Please take a moment to share your thoughts with us.</p>
+                        <form id="feedbackForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="feedback-name" class="form-label">Full Name*</label>
+                                    <input type="text" class="form-control" id="feedback-name" placeholder="Your Name" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="feedback-email" class="form-label">Email Address*</label>
+                                    <input type="email" class="form-control" id="feedback-email" placeholder="Your Email" required>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="feedback-type" class="form-label">Feedback Type*</label>
+                                    <select class="form-select" id="feedback-type" required>
+                                        <option value="" selected disabled>Select feedback type</option>
+                                        <option value="general">General Feedback</option>
+                                        <option value="website">Website Experience</option>
+                                        <option value="booking">Booking Process</option>
+                                        <option value="customer-service">Customer Service</option>
+                                        <option value="travel-experience">Travel Experience</option>
+                                        <option value="suggestion">Suggestion</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="feedback-rating" class="form-label">Overall Rating*</label>
+                                    <select class="form-select" id="feedback-rating" required>
+                                        <option value="" selected disabled>Select rating</option>
+                                        <option value="5">5 - Excellent</option>
+                                        <option value="4">4 - Very Good</option>
+                                        <option value="3">3 - Good</option>
+                                        <option value="2">2 - Fair</option>
+                                        <option value="1">1 - Poor</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="feedback-comment" class="form-label">Your Feedback*</label>
+                                <textarea class="form-control" id="feedback-comment" rows="5" placeholder="Please share your experience, suggestions, or concerns..." required></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">What aspects of our service would you like to rate?</label>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Website Usability</label>
+                                        <div class="rating">
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="website-rating" id="website-1" value="1">
+                                                <label class="form-check-label" for="website-1">1</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="website-rating" id="website-2" value="2">
+                                                <label class="form-check-label" for="website-2">2</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="website-rating" id="website-3" value="3">
+                                                <label class="form-check-label" for="website-3">3</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="website-rating" id="website-4" value="4">
+                                                <label class="form-check-label" for="website-4">4</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="website-rating" id="website-5" value="5">
+                                                <label class="form-check-label" for="website-5">5</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Customer Service</label>
+                                        <div class="rating">
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="service-rating" id="service-1" value="1">
+                                                <label class="form-check-label" for="service-1">1</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="service-rating" id="service-2" value="2">
+                                                <label class="form-check-label" for="service-2">2</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="service-rating" id="service-3" value="3">
+                                                <label class="form-check-label" for="service-3">3</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="service-rating" id="service-4" value="4">
+                                                <label class="form-check-label" for="service-4">4</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="service-rating" id="service-5" value="5">
+                                                <label class="form-check-label" for="service-5">5</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Booking Process</label>
+                                        <div class="rating">
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="booking-rating" id="booking-1" value="1">
+                                                <label class="form-check-label" for="booking-1">1</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="booking-rating" id="booking-2" value="2">
+                                                <label class="form-check-label" for="booking-2">2</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="booking-rating" id="booking-3" value="3">
+                                                <label class="form-check-label" for="booking-3">3</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="booking-rating" id="booking-4" value="4">
+                                                <label class="form-check-label" for="booking-4">4</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="booking-rating" id="booking-5" value="5">
+                                                <label class="form-check-label" for="booking-5">5</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Value for Money</label>
+                                        <div class="rating">
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="value-rating" id="value-1" value="1">
+                                                <label class="form-check-label" for="value-1">1</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="value-rating" id="value-2" value="2">
+                                                <label class="form-check-label" for="value-2">2</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="value-rating" id="value-3" value="3">
+                                                <label class="form-check-label" for="value-3">3</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="value-rating" id="value-4" value="4">
+                                                <label class="form-check-label" for="value-4">4</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="value-rating" id="value-5" value="5">
+                                                <label class="form-check-label" for="value-5">5</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="feedback-improve" class="form-label">How can we improve our services?</label>
+                                <textarea class="form-control" id="feedback-improve" rows="3" placeholder="Your suggestions for improvement..."></textarea>
+                            </div>
+                            <div class="mb-3 form-check">
+                                <input type="checkbox" class="form-check-input" id="feedback-contact">
+                                <label class="form-check-label" for="feedback-contact">I would like to be contacted about my feedback</label>
+                            </div>
+                            <div class="mb-3 form-check">
+                                <input type="checkbox" class="form-check-input" id="feedback-testimonial">
+                                <label class="form-check-label" for="feedback-testimonial">I allow Travel Smart to use my feedback as a testimonial</label>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Submit Feedback</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title fade-in">What Our Clients Say</h2>
+            <div class="row">
+                <div class="col-md-6 col-lg-4 mb-4 fade-in">
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"Travel Smart made our honeymoon absolutely perfect! From the personalized itinerary to the surprise upgrades, every detail was thoughtfully planned. We couldn't have asked for a better experience."</p>
+                        <div class="d-flex align-items-center">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" alt="Client" class="testimonial-img">
+                            <div>
+                                <p class="testimonial-author mb-0">Jessica & Mark</p>
+                                <small>Bali Honeymoon Package</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4 fade-in">
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"As a solo traveler, safety and authentic experiences are my top priorities. Travel Smart delivered on both fronts. Their local guides were knowledgeable, and the 24/7 support gave me peace of mind."</p>
+                        <div class="d-flex align-items-center">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" alt="Client" class="testimonial-img">
+                            <div>
+                                <p class="testimonial-author mb-0">Robert Chen</p>
+                                <small>South American Journey</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4 fade-in">
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p class="testimonial-text">"Planning a family vacation with three kids seemed daunting until we found Travel Smart. They suggested activities that kept everyone engaged and accommodations that were perfect for our family's needs."</p>
+                        <div class="d-flex align-items-center">
+                            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1376&q=80" alt="Client" class="testimonial-img">
+                            <div>
+                                <p class="testimonial-author mb-0">Sarah Thompson</p>
+                                <small>European Family Adventure</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title fade-in">Frequently Asked Questions</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-10 fade-in">
+                    <div class="accordion" id="feedbackFAQ">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingOne">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                    How is my feedback used?
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#feedbackFAQ">
+                                <div class="accordion-body">
+                                    Your feedback is invaluable to us. We use it to improve our services, train our staff, and develop new travel offerings that better meet our customers' needs. If you've given permission, we may also use your comments as testimonials on our website or marketing materials.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingTwo">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                    Will I receive a response to my feedback?
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#feedbackFAQ">
+                                <div class="accordion-body">
+                                    If you've checked the box indicating you'd like to be contacted about your feedback, a member of our customer experience team will reach out to you within 2-3 business days. Otherwise, we'll still carefully review your comments, but you may not receive a direct response.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingThree">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                    Can I submit feedback anonymously?
+                                </button>
+                            </h2>
+                            <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#feedbackFAQ">
+                                <div class="accordion-body">
+                                    Yes, you can submit feedback anonymously by leaving the name and email fields blank. However, please note that we won't be able to follow up with you regarding your comments or address any specific concerns you may have.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFour">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                                    How can I report an urgent issue with my current booking?
+                                </button>
+                            </h2>
+                            <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#feedbackFAQ">
+                                <div class="accordion-body">
+                                    This feedback form is not monitored in real-time and is not suitable for urgent issues. If you need immediate assistance with a current booking, please call our 24/7 customer support line at 1-800-TRAVEL-SMART or use the emergency contact information provided in your travel documents.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="py-5 bg-primary text-white">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <h2 class="mb-3">Subscribe to Our Newsletter</h2>
+                    <p class="mb-0">Stay updated with our latest travel deals, destination guides, and exclusive offers.</p>
+                </div>
+                <div class="col-lg-6">
+                    <form>
+                        <div class="input-group">
+                            <input type="email" class="form-control" placeholder="Enter your email" aria-label="Email for newsletter">
+                            <button class="btn btn-light" type="submit">Subscribe</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h5 class="text-uppercase mb-4">Travel Smart</h5>
+                    <p>Your ultimate travel companion for planning unforgettable journeys around the world. We make travel planning smart, easy, and enjoyable.</p>
+                    <div class="social-icons">
+                        <a href="#" class="me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="me-3"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4 mb-lg-0">
+                    <h6 class="text-uppercase mb-4">Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="footer-link">Home</a></li>
+                        <li><a href="destinations.html" class="footer-link">Destinations</a></li>
+                        <li><a href="packages.html" class="footer-link">Packages</a></li>
+                        <li><a href="about.html" class="footer-link">About Us</a></li>
+                        <li><a href="contact.html" class="footer-link">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                    <h6 class="text-uppercase mb-4">Popular Destinations</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="destinations.html#paris" class="footer-link">Paris, France</a></li>
+                        <li><a href="destinations.html#bali" class="footer-link">Bali, Indonesia</a></li>
+                        <li><a href="destinations.html#santorini" class="footer-link">Santorini, Greece</a></li>
+                        <li><a href="destinations.html#kyoto" class="footer-link">Kyoto, Japan</a></li>
+                        <li><a href="destinations.html#newyork" class="footer-link">New York, USA</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h6 class="text-uppercase mb-4">Newsletter</h6>
+                    <p class="mb-3">Subscribe to our newsletter for travel tips and exclusive offers.</p>
+                    <form>
+                        <div class="input-group mb-3">
+                            <input type="email" class="form-control" placeholder="Your Email" aria-label="Your Email">
+                            <button class="btn btn-primary" type="button">Subscribe</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <hr class="my-4 bg-light">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0">&copy; 2025 Travel Smart. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <ul class="list-inline mb-0">
+                        <li class="list-inline-item"><a href="#" class="text-white">Privacy Policy</a></li>
+                        <li class="list-inline-item">•</li>
+                        <li class="list-inline-item"><a href="#" class="text-white">Terms of Use</a></li>
+                        <li class="list-inline-item">•</li>
+                        <li class="list-inline-item"><a href="#" class="text-white">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/script.js"></script>
+</body>
+</html>
